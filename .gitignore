@@ -1,0 +1,15 @@
+node_modules
+.next
+.turbo
+out
+dist
+.env*
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+.DS_Store
+
+# Added by si-coder deploy (secret-leak guard)
+.env
+.env.*
+!.env.example
