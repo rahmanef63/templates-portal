@@ -23,7 +23,8 @@ export default async function TemplateDetail({ params }: Params) {
   const { slug } = await params;
   const t = (await getTemplates()).find((x) => x.slug === slug);
   if (!t) notFound();
-  const d = getDict(await getLang()).detail;
+  const lang = await getLang();
+  const d = getDict(lang).detail;
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
@@ -64,6 +65,15 @@ export default async function TemplateDetail({ params }: Params) {
               >
                 <GithubLogo weight="bold" className="size-4 text-primary" />
                 {d.getRepo}
+              </a>
+            ) : null}
+            {slug === "personal-brand-os" ? (
+              <a
+                href="/personal-brand-assets.html"
+                className="inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-foreground underline underline-offset-4 hover:text-primary"
+              >
+                {lang === "id" ? "Siapkan aset lama" : "Prepare legacy images (ID)"}
+                <ArrowUpRight weight="bold" className="size-4" />
               </a>
             ) : null}
           </div>

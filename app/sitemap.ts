@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "./site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["", "/brand-kit", "/docs/setup", "/docs/update"];
+  const routes = ["", "/brand-kit", "/docs/setup", "/docs/update", "/personal-brand-assets.html"];
   return routes.map((path) => ({
     url: `${SITE_URL}${path}`,
     changeFrequency: "monthly",
