@@ -5,7 +5,7 @@ export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://free-template.rahmanef.com";
 export const SITE_NAME = "Free Templates";
 export const SITE_DESC =
-  "A free, open collection of production Next.js + Convex templates by Rahman Fakhrul. Clone, brand with your Brand Kit, and ship — no backend to wire, no lock-in.";
+  "Explore free templates by Rahman Fakhrul in a Svelte and Rust catalog with optional Convex content management. Preview layouts and reuse your Brand Kit.";
 
 // The maker. Single source for attribution across footer, metadata, and the
 // maker section. Rahman ships this fleet + rahman-resources (a slice library).
@@ -16,7 +16,7 @@ export const MAKER = {
   github: "https://github.com/rahmanef63",
   resources: "https://resource.rahmanef.com",
   email: "rahmanef63@gmail.com",
-  role: "Full-stack builder · Next.js + Convex",
+  role: "Full-stack builder · Svelte, Rust & Convex",
 } as const;
 
 // The original vibe-coding tutorial thread + the AI coder we point people to.

@@ -1,0 +1,22 @@
+// Canonical production links. This isolated staging app remains noindex.
+export const SITE_URL =
+  "https://free-template.rahmanef.com";
+export const SITE_NAME = "Free Templates";
+export const SITE_DESC =
+  "Explore free templates by Rahman Fakhrul in a Svelte and Rust catalog with optional Convex content management. Preview layouts and reuse your Brand Kit.";
+
+// The maker. Single source for attribution across footer, metadata, and the
+// maker section. Rahman ships this fleet + rahman-resources (a slice library).
+export const MAKER = {
+  name: "Rahman Fakhrul",
+  handle: "rahmanef63",
+  site: "https://rahmanef.com",
+  github: "https://github.com/rahmanef63",
+  resources: "https://resource.rahmanef.com",
+  email: "rahmanef63@gmail.com",
+  role: "Full-stack builder · Svelte, Rust & Convex",
+} as const;
+
+// The original vibe-coding tutorial thread + the AI coder we point people to.
+export const TUTORIAL_URL = "https://www.threads.com/@rahmanef_/post/DZHUirjk-Oh";
+export const JULES_URL = "https://jules.google.com/";

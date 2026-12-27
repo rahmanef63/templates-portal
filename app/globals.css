@@ -8,46 +8,59 @@
   --font-mono: var(--font-mono), ui-monospace, "SFMono-Regular", monospace;
 }
 
-/* The Index — same editorial layout as before, RECOLORED to the Vercel Geist
-   palette: neutral grays + ONE blue accent (replaces the vermilion). Dark is
-   the default; a toggle stamps [data-theme="light"] for the Geist light theme. */
+/* Warm ink and paper. Use the darker accent shades for text on light surfaces. */
 :root {
   color-scheme: dark;
-  --background: #000000;
-  --background-subtle: #0a0a0a;
-  --foreground: #ededed;        /* gray-1000 */
-  --muted: #1a1a1a;             /* gray-100 */
-  --muted-foreground: #a0a0a0;  /* gray-900 */
-  --faint: #8f8f8f;             /* gray-700 */
-  --border: #2e2e2e;            /* gray-400 */
-  --border-strong: #454545;     /* gray-500 */
-  --rule: #454545;              /* strong divider */
-  --primary: #52a8ff;           /* Geist blue — the only accent (text + fill) */
-  --primary-foreground: #000000;
-  --accent: #52a8ff;
-  --accent-foreground: #000000;
-  --ring: #52a8ff;
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --background: #110e0c;
+  --background-subtle: #1a1512;
+  --foreground: #fff5e6;
+  --muted: #28201b;
+  --muted-foreground: #bcafa4;
+  --faint: #ab9b8c;
+  --border: #3a2e27;
+  --border-strong: #645044;
+  --rule: #675144;
+  --primary: #ff974a;
+  --primary-foreground: #1e0f07;
+  --accent: #ff7264;
+  --accent-foreground: #210c07;
+  --gold: #ffd05b;
+  --ring: var(--gold);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 40%);
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --background: #ffffff;
-  --background-subtle: #fafafa;
-  --foreground: #171717;        /* gray-1000 */
-  --muted: #f2f2f2;             /* gray-100 */
-  --muted-foreground: #4d4d4d;  /* gray-900 */
-  --faint: #8f8f8f;             /* gray-700 */
-  --border: #ebebeb;            /* gray-200 */
-  --border-strong: #e0e0e0;
-  --rule: #d4d4d4;
-  --primary: #006bff;           /* blue-700 */
+  --background: #fffbf3;
+  --background-subtle: #fff6e6;
+  --foreground: #241610;
+  --muted: #f5eadb;
+  --muted-foreground: #69554b;
+  --faint: #756053;
+  --border: #e4d6c5;
+  --border-strong: #b69e86;
+  --rule: #bfa58c;
+  --primary: #ab3d00;
   --primary-foreground: #ffffff;
-  --accent: #006bff;
+  --accent: #b62221;
   --accent-foreground: #ffffff;
-  --ring: #006bff;
-  --shadow-card: 0 2px 2px rgba(0, 0, 0, 0.04);
+  --gold: #845300;
+  --ring: var(--accent);
+  --shadow-card: 0 2px 2px rgb(87 39 5 / 7%);
 }
+
+.portal-header {
+  border-image: linear-gradient(90deg, #ed4836 0 25%, #ff8633 25% 75%, #ffc743 75%) 1;
+}
+
+.portal-stack {
+  white-space: nowrap;
+  font-weight: 600;
+  letter-spacing: .17em;
+}
+.portal-stack > span:nth-child(1) { color: var(--primary); }
+.portal-stack > span:nth-child(2) { color: var(--accent); }
+.portal-stack > span:nth-child(3) { color: var(--gold); }
 
 @theme inline {
   --color-background: var(--background);
@@ -63,6 +76,7 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-ring: var(--ring);
+  --color-gold: var(--gold);
 }
 
 * {
@@ -100,7 +114,7 @@ body::before {
 
 /* Visible keyboard focus — accent, offset so it clears the surface. */
 :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--primary);
+  outline: 2px solid var(--ring);
   outline-offset: 2px;
   border-radius: 2px;
 }

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "portal-warm-catalog-20261228": false,
+      "main": false
+    }
+  }
+}

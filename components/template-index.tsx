@@ -28,7 +28,7 @@ export function TemplateIndex({ templates, labels }: { templates: Template[]; la
     <section id="index" className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
       <div className="flex flex-col gap-4 border-t-2 border-[var(--rule)] pt-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-primary">{labels.eyebrow}</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-gold">{labels.eyebrow}</p>
           <h2 className="mt-3 font-display text-3xl tracking-[-0.01em] sm:text-4xl">{labels.title}</h2>
         </div>
         <div className="flex flex-col gap-4 sm:items-end">
@@ -63,7 +63,7 @@ export function TemplateIndex({ templates, labels }: { templates: Template[]; la
                 </div>
                 <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
                   {tpl.features.slice(0, 3).map((f) => (
-                    <li key={f} className="before:mr-2 before:text-primary before:content-['/']">
+                    <li key={f} className="before:mr-2 before:text-accent before:content-['/']">
                       {f}
                     </li>
                   ))}

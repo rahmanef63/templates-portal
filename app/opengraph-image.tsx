@@ -4,18 +4,18 @@ import { getTemplates } from "@/lib/content";
 
 // File-based OG image — the whole catalog "lit up": every template as an active,
 // accent-lit card in a grid, instead of one hero preview. Satori-safe (flex only,
-// solid colors, no images). Geist-recolored (near-black + one blue accent).
+// solid colors, no images). Uses the dark portal palette.
 export const alt = SITE_NAME;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const BG = "#000000";
-const PANEL = "#101010";
-const INK = "#ededed";
-const ACCENT = "#52a8ff";
-const MUTED = "#a0a0a0";
-const RULE = "#454545";
-const BORDER = "#2e2e2e";
+const BG = "#110e0c";
+const PANEL = "#211a16";
+const INK = "#fff5e6";
+const ACCENT = "#ff974a";
+const MUTED = "#bcafa4";
+const RULE = "#675144";
+const BORDER = "#3a2e27";
 
 const FALLBACK = [
   { title: "Personal Brand OS", vertical: "Personal brand" },
@@ -69,7 +69,7 @@ export default async function OpengraphImage() {
             </div>
           </div>
           <div style={{ display: "flex", fontFamily: "monospace", fontSize: 16, letterSpacing: 2, color: MUTED }}>
-            {pad(templates.length)} · NEXT.JS 16 + CONVEX
+            {pad(templates.length)} · SVELTE · RUST · CONVEX
           </div>
         </div>
 
@@ -86,7 +86,7 @@ export default async function OpengraphImage() {
                 minHeight: 118,
                 background: PANEL,
                 border: `1px solid ${BORDER}`,
-                borderLeft: `4px solid ${ACCENT}`,
+                borderLeft: `4px solid #ff7264`,
                 padding: "16px 18px",
               }}
             >
@@ -94,7 +94,7 @@ export default async function OpengraphImage() {
                 <div style={{ display: "flex", fontFamily: "monospace", fontSize: 15, letterSpacing: 2, color: ACCENT }}>
                   {pad(i + 1)}
                 </div>
-                <div style={{ display: "flex", width: 8, height: 8, borderRadius: 8, background: ACCENT }} />
+                <div style={{ display: "flex", width: 8, height: 8, borderRadius: 8, background: "#ffd05b" }} />
               </div>
               <div style={{ display: "flex", flexDirection: "column" }}>
                 <div style={{ display: "flex", fontSize: 25, fontWeight: 500, letterSpacing: -0.5, lineHeight: 1.1 }}>

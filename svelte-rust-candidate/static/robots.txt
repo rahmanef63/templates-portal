@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+Sitemap: https://free-template.rahmanef.com/sitemap.xml

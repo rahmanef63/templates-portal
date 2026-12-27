@@ -1,0 +1,25 @@
+// Explicit public, read-only portal build. No deployment, route or DNS commands.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import assert from 'node:assert/strict';
+assert.equal(process.env.PORTAL_PUBLIC_CATALOG,'1');
+const root='.cloudflare/output/v1/workers/default';
+const file=join(root,'worker.config.json');
+const cfg=JSON.parse(readFileSync(file,'utf8'));
+assert.equal(cfg.name,'templates-portal-stage');
+assert.equal(cfg.workersDev,false);
+assert.equal(cfg.previewUrls,false);
+assert.equal(cfg.limits.cpuMs,50);
+assert.equal(cfg.assets.runWorkerFirst,false);
+assert.deepEqual(cfg.env,{ASSETS:{type:'assets'}});
+const hdr=join(root,'assets/_headers');
+const headers=readFileSync(hdr,'utf8');
+assert.equal(headers.match(/X-Robots-Tag: noindex, nofollow/g)?.length,1);
+const robots=join(root,'assets/robots.txt');
+const policy=readFileSync(robots,'utf8');
+assert.ok(policy.includes('Disallow: /\nSitemap: https://free-template.rahmanef.com/sitemap.xml'));
+writeFileSync(hdr,headers.replace('  X-Robots-Tag: noindex, nofollow\n',''));
+writeFileSync(robots,policy.replace('Disallow: /\n','Allow: /\nDisallow: /dashboard/\nDisallow: /api/\n'));
+cfg.name='free-template-catalog';
+writeFileSync(file,JSON.stringify(cfg));
+console.log('Public catalog prepared, no public routes configured');

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-// Generated favicon — filled Geist-blue tile with a white "F", so it stays
+// Generated favicon — filled burnt-orange tile with a white "F", so it stays
 // visible on both light and dark browser tab bars.
 export const size = { width: 32, height: 32 };
 export const contentType = "image/png";
@@ -16,7 +16,7 @@ export default function Icon() {
           alignItems: "center",
           justifyContent: "center",
           borderRadius: 7,
-          background: "#006bff",
+          background: "#bf390d",
           color: "#ffffff",
           fontFamily: "Georgia, serif",
           fontSize: 22,

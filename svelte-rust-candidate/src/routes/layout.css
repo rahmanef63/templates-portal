@@ -1,0 +1,158 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces/wght.css";
+@import "@fontsource-variable/fraunces/wght-italic.css";
+@import "@fontsource-variable/hanken-grotesk/wght.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
+@import "@fontsource/ibm-plex-mono/latin-600.css";
+
+/* Local fonts. Expose the font variables as Tailwind v4 font utilities:
+   font-display (editorial serif) · font-sans (grotesk) · font-mono (labels). */
+@theme {
+  --font-display: "Fraunces Variable", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+}
+
+/* Warm ink and paper. Use the darker accent shades for text on light surfaces. */
+:root {
+  color-scheme: dark;
+  --background: #110e0c;
+  --background-subtle: #1a1512;
+  --foreground: #fff5e6;
+  --muted: #28201b;
+  --muted-foreground: #bcafa4;
+  --faint: #ab9b8c;
+  --border: #3a2e27;
+  --border-strong: #645044;
+  --rule: #675144;
+  --primary: #ff974a;
+  --primary-foreground: #1e0f07;
+  --accent: #ff7264;
+  --accent-foreground: #210c07;
+  --gold: #ffd05b;
+  --ring: var(--gold);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 40%);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #fffbf3;
+  --background-subtle: #fff6e6;
+  --foreground: #241610;
+  --muted: #f5eadb;
+  --muted-foreground: #69554b;
+  --faint: #756053;
+  --border: #e4d6c5;
+  --border-strong: #b69e86;
+  --rule: #bfa58c;
+  --primary: #ab3d00;
+  --primary-foreground: #ffffff;
+  --accent: #b62221;
+  --accent-foreground: #ffffff;
+  --gold: #845300;
+  --ring: var(--accent);
+  --shadow-card: 0 2px 2px rgb(87 39 5 / 7%);
+}
+
+.portal-header {
+  border-image: linear-gradient(90deg, #ed4836 0 25%, #ff8633 25% 75%, #ffc743 75%) 1;
+}
+
+.portal-stack {
+  white-space: nowrap;
+  font-weight: 600;
+  letter-spacing: .17em;
+}
+.portal-stack > span:nth-child(1) { color: var(--primary); }
+.portal-stack > span:nth-child(2) { color: var(--accent); }
+.portal-stack > span:nth-child(3) { color: var(--gold); }
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-subtle: var(--background-subtle);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-faint: var(--faint);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* Barely-there grain — fixed so it reads as stock, not scroll. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* Visible keyboard focus — accent, offset so it clears the surface. */
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* The Index: magazine table-of-contents numerals via pure CSS counters. */
+.index-list { counter-reset: idx -1; }
+.index-row { counter-increment: idx; }
+.index-num::before { content: counter(idx, decimal-leading-zero); }
+
+/* On touch (no hover), plates never develop — show them in full color. */
+@media (hover: none) {
+  .plate img { filter: none !important; }
+}
+
+@keyframes load-in {
+  from { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .load-in {
+    animation: load-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--i, 0) * 110ms);
+  }
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 26%;
+    }
+  }
+}

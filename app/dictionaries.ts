@@ -79,13 +79,13 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 const en: Dict = {
   nav: { index: "Index", brandKit: "Brand Kit", setup: "Setup", update: "Update" },
-  masthead: { issue: "Free Templates — Issue Nº 01", stack: "Next.js 16 · Convex" },
+  masthead: { issue: "Free Templates — Issue Nº 01", stack: "Svelte · Rust · Convex" },
   hero: {
     eyebrow: "The curated index",
     title1: "Production templates you clone, brand &",
     accent: "ship.",
     standfirst: (n) =>
-      `Real Next.js 16 + Convex apps across ${n} verticals. Set your Brand Kit once, drop it into any template, and deploy a branded site in minutes.`,
+      `Browse templates across ${n} categories. Set up your Brand Kit once and reuse it across the collection.`,
     cta1: "Browse the index",
     cta2: "Build your Brand Kit",
     fig: "Fig. 01",
@@ -114,16 +114,16 @@ const en: Dict = {
   colophon: {
     eyebrow: "Colophon — About the maker",
     builtBy: "Built by",
-    role: "Full-stack builder · Next.js + Convex",
+    role: "Full-stack builder · Svelte, Rust & Convex",
     portfolio: "Portfolio",
     source: "Source",
     knowledge: "Knowledge",
-    bio: "I ship a fleet of production Next.js 16 + Convex templates and rahman-resources, a slice-based knowledge platform. This portal is the index to all of it — free to clone, brand, and deploy.",
+    bio: "I built this catalog with Svelte and Rust. You can use Convex to manage content. Choose a template, add your brand, and make it your own.",
     byline: "— Indie builder, shipping in public",
   },
   footer: {
     tagline:
-      "A free, open index of production Next.js + Convex templates. Clone, brand, ship.",
+      "A free collection of templates. Browse the source, apply your Brand Kit, and publish on your own account.",
     navigate: "Navigate",
     maker: "Maker",
     colophon: (year, name) =>
@@ -149,13 +149,13 @@ const en: Dict = {
 
 const id: Dict = {
   nav: { index: "Indeks", brandKit: "Brand Kit", setup: "Setup", update: "Update" },
-  masthead: { issue: "Free Templates — Edisi Nº 01", stack: "Next.js 16 · Convex" },
+  masthead: { issue: "Free Templates — Edisi Nº 01", stack: "Svelte · Rust · Convex" },
   hero: {
     eyebrow: "Indeks terkurasi",
     title1: "Template produksi untuk kamu klon, brand &",
     accent: "rilis.",
     standfirst: (n) =>
-      `Aplikasi Next.js 16 + Convex asli untuk ${n} vertikal. Susun Brand Kit sekali, pasang ke template mana pun, dan rilis situs ber-brand dalam hitungan menit.`,
+      `Jelajahi template dalam ${n} kategori. Susun Brand Kit sekali dan gunakan kembali di setiap template.`,
     cta1: "Jelajahi indeks",
     cta2: "Susun Brand Kit",
     fig: "Gbr. 01",
@@ -184,16 +184,16 @@ const id: Dict = {
   colophon: {
     eyebrow: "Kolofon — Tentang pembuat",
     builtBy: "Dibuat oleh",
-    role: "Full-stack builder · Next.js + Convex",
+    role: "Full-stack builder · Svelte, Rust & Convex",
     portfolio: "Portofolio",
     source: "Kode sumber",
     knowledge: "Pengetahuan",
-    bio: "Saya merilis armada template produksi Next.js 16 + Convex dan rahman-resources, platform pengetahuan berbasis slice. Portal ini adalah indeks dari semuanya — gratis untuk diklon, di-brand, dan dirilis.",
+    bio: "Saya membuat katalog ini dengan Svelte dan Rust. Kamu bisa menggunakan Convex untuk mengelola konten. Pilih template dan sesuaikan dengan merekmu.",
     byline: "— Builder indie, berkarya terbuka",
   },
   footer: {
     tagline:
-      "Indeks gratis dan terbuka berisi template produksi Next.js + Convex. Klon, brand, rilis.",
+      "Koleksi template gratis. Lihat kode sumber, gunakan Brand Kit, lalu terbitkan di akunmu sendiri.",
     navigate: "Navigasi",
     maker: "Pembuat",
     colophon: (year, name) =>

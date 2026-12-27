@@ -1,0 +1,15 @@
+{
+	"source": "52cefc737a87c62be3a1e1b829f4fd9b86449e71",
+	"starterVersion": "1.0.0",
+	"generator": 1,
+	"profile": "rust",
+	"slug": "templates-portal",
+	"installed": {
+		"convex": false,
+		"storage": false,
+		"analytics": false,
+		"rust": true,
+		"demo": false
+	},
+	"lastMigration": null
+}
