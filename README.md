@@ -1,5 +1,13 @@
 # Portal
 
+## Public catalog
+
+The Cloudflare catalog uses [SvelteKit and Rust WASM](svelte-rust-candidate/PUBLIC-CATALOG.md). The public build serves the bundled entries without contacting Convex. The optional CMS is disabled in that profile. The original Next.js project and Convex schema remain available here for existing installations.
+
+The root Vercel configuration disables automatic Git deployments from main and the catalog update branch. It does not modify any template repository or its deployment links. Check the project target and any production bindings before enabling a Vercel build.
+
+## Original Next.js application
+
 A template gallery and design hub built with Next.js 16, React 19, and Tailwind CSS v4.
 
 It serves as the front door for the `_templates` fleet:

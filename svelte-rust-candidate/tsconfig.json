@@ -1,0 +1,38 @@
+{
+	"extends": "$app/tsconfig",
+	"exclude": ["src/service-worker", "node_modules"],
+	"compilerOptions": {
+		"noEmit": true,
+		"jsx": "react-jsx",
+		"allowImportingTsExtensions": true,
+		"allowJs": true,
+		"checkJs": true,
+		"esModuleInterop": true,
+		"forceConsistentCasingInFileNames": true,
+		"resolveJsonModule": true,
+		"skipLibCheck": true,
+		"sourceMap": true,
+		"strict": true,
+		"moduleResolution": "bundler"
+	},
+	"include": [
+		"src/**/*.d.ts",
+		"src/**/*.js",
+		"src/**/*.ts",
+		"src/**/*.svelte",
+		"slices/**/*.ts",
+		"slices/**/*.svelte",
+		"assets.config.ts",
+		"scripts/**/*.ts",
+		"vite.config.ts",
+		"cloudflare.config.ts",
+		"src/**/*.tsx",
+		"tests/**/*.ts",
+		"playwright*.ts"
+	]
+	// Path aliases are handled by https://svelte.dev/docs/kit/configuration#alias
+	// except $lib which is handled by https://svelte.dev/docs/kit/configuration#files
+	//
+	// To make changes to top-level options such as include and exclude, we recommend extending
+	// the generated config; see https://svelte.dev/docs/kit/configuration#typescript
+}

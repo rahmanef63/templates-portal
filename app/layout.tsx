@@ -87,11 +87,15 @@ export default async function RootLayout({
         </a>
 
         {/* Masthead — two stacked rows, solid stock (no blur), crisp rule below. */}
-        <header className="sticky top-0 z-40 border-b-2 border-[var(--rule)] bg-background">
+        <header className="portal-header sticky top-0 z-40 border-b-2 border-[var(--rule)] bg-background">
           <div className="mx-auto max-w-6xl px-6 lg:px-10">
-            <div className="flex items-center justify-between gap-4 border-b border-border py-2.5 font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
-              <span>{t.masthead.issue}</span>
-              <span className="hidden sm:inline">{t.masthead.stack}</span>
+            <div className="flex items-center justify-center gap-4 border-b border-border py-2.5 sm:justify-between font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+              <span className="hidden sm:inline">{t.masthead.issue}</span>
+              <span className="portal-stack">
+                {t.masthead.stack.split(" · ").map((part, i) => (
+                  <span key={part}>{i ? " · " : ""}{part}</span>
+                ))}
+              </span>
               <span className="hidden md:inline">free-template.rahmanef.com</span>
             </div>
             <nav className="flex h-16 items-center justify-between gap-4">
@@ -99,7 +103,7 @@ export default async function RootLayout({
                 href="/"
                 className="flex items-baseline gap-1.5 font-display text-xl tracking-tight"
               >
-                <span className="align-super text-xs text-primary">Nº</span>
+                <span className="align-super text-xs text-accent">Nº</span>
                 <span>{s.siteName}</span>
               </Link>
               <div className="flex items-center gap-3 sm:gap-5">
