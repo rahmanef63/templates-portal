@@ -1,0 +1,23 @@
+# Free Templates — free-template.rahmanef.com
+
+> Free open-source headless website & operating-system templates by Rahman Fakhru, built with Svelte/Next.js and optional Convex content management.
+
+- Author: [Rahman Fakhru](https://rahmanef.com)
+- Canonical catalog: https://free-template.rahmanef.com/
+- Sitemap: https://free-template.rahmanef.com/sitemap.xml
+
+## Template Catalog
+
+- [Personal Brand OS](https://os-personal-branding.rahmanef.com/): Headless personal-brand website you fully own.
+- [Agency Studio OS](https://os-agency.rahmanef.com/): Headless agency and studio website template.
+- [Konsultan OS](https://os-konsultan.rahmanef.com/): Headless operating system for a consulting practice.
+- [SaaS Marketing OS](https://os-saas.rahmanef.com/): Headless SaaS marketing site and growth-ops dashboard.
+- [Kreator Studio OS](https://os-kreator.rahmanef.com/): Headless content-creator studio template.
+- [Wirausaha OS](https://os-wirausaha.rahmanef.com/): Headless small-business (UKM) operations hub.
+- [Riset Kit](https://os-riset.rahmanef.com/): Headless research workspace template.
+- [Notion Page Clone OS](https://os-notion.rahmanef.com/): Headless Notion-style workspace template.
+
+## Documentation & Brand Kit
+
+- [Docs](https://free-template.rahmanef.com/docs): Setup, customization, and deployment notes.
+- [Brand Kit](https://free-template.rahmanef.com/brand-kit): Reusable color, typography, and identity presets across templates.

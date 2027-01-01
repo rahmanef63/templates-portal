@@ -15,9 +15,13 @@ import GridFour from 'phosphor-svelte/lib/GridFour';
  let view=$state("list");
  let labels=$derived({...t.index,eyebrow:t.index.eyebrow(templates.length)});
  let schema=$derived(JSON.stringify({
-  "@context":"https://schema.org","@type":"ItemList",name:s.siteName,description:s.siteDesc,url:data.canonical,
-  numberOfItems:templates.length,itemListElement:templates.map((tpl,i)=>({"@type":"ListItem",position:i+1,
-   name:tpl.title,description:tpl.blurb,url:(!data.catalogOnly && tpl.demo)||data.canonical+'/t/'+tpl.slug}))
+  "@context":"https://schema.org","@type":"CollectionPage",name:s.siteName,description:s.siteDesc,url:data.canonical,
+  author:{"@type":"Person",name:"Rahman Fakhru",url:"https://rahmanef.com"},
+  mainEntity:{
+   "@type":"ItemList",name:s.siteName,numberOfItems:templates.length,
+   itemListElement:templates.map((tpl,i)=>({"@type":"ListItem",position:i+1,
+    name:tpl.title,description:tpl.blurb,url:(!data.catalogOnly && tpl.demo)||data.canonical+'/t/'+tpl.slug}))
+  }
  }).replaceAll('<','\\u003c'));
 </script>
 <svelte:head>
