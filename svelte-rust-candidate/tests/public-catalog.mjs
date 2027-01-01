@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { Miniflare, convertV4MiniflareOptions, Log, LogLevel } from 'miniflare';
 import { TEMPLATES } from '../src/lib/templates.ts';
 import { launch } from './browser.mjs';
+import { publicRobots } from '../scripts/robots-policy.mjs';
 const publicBase='https://free-template.rahmanef.com';
 const out=resolve(process.env.CATALOG_EVIDENCE || 'test-results/public');
 await mkdir(out,{recursive:true});
@@ -76,13 +77,14 @@ try{
  }
  check('noncanonical host blocked from indexing',(await req('/','https://preview.invalid')).h.get('x-robots-tag')?.includes('noindex'));
  const robots=await req('/robots.txt');
- check('public robots with private exclusions',robots.text.includes('Allow: /') && robots.text.includes('Disallow: /dashboard/') &&
-   robots.text.includes('Disallow: /api/') && robots.text.includes(publicBase+'/sitemap.xml') && !robots.h.get('x-request-id'));
+ check('public robots with AI bots and private exclusions',robots.text===publicRobots() && !robots.h.get('x-request-id') &&
+   ['GPTBot','ClaudeBot','PerplexityBot','Google-Extended'].every(bot=>robots.text.includes('User-agent: '+bot+'\nAllow: /\nDisallow: /dashboard/\nDisallow: /api/\n')) &&
+   robots.text.includes('User-agent: *\nAllow: /\nDisallow: /dashboard/\nDisallow: /api/\n'));
  const sitemap=(await req('/sitemap.xml')).text;
- check('sitemap of indexable canonical paths',sitemap.split('<loc>').length===13 && sitemap.includes('<loc>'+publicBase+'/</loc>') &&
+ check('sitemap of 12 indexable canonical paths',sitemap.match(/<loc>/g)?.length===12 && sitemap.includes('<loc>'+publicBase+'/</loc>') &&
    sitemap.includes('<loc>'+publicBase+'/brand-kit</loc>') && sitemap.includes('<loc>'+publicBase+'/docs/setup</loc>') &&
    sitemap.includes('<loc>'+publicBase+'/docs/update</loc>') && TEMPLATES.every(t=>sitemap.includes('<loc>'+publicBase+'/t/'+t.slug+'</loc>')) &&
-   !sitemap.includes('personal-brand-assets'));
+   !sitemap.includes('personal-brand-assets') && !sitemap.includes('dashboard') && !sitemap.includes('/api/'));
  for (const path of ['/t/missing','/no-such-route','/api/backend/health','/dashboard/admin']) {
    const r=await req(path);
    check('non-indexable '+path,r.h.get('x-robots-tag')==='noindex, nofollow');
@@ -112,7 +114,7 @@ try{
      const shot=async label=>{const name=label+'-'+width+'.jpg';await page.screenshot({path:join(out,name),type:'jpeg',quality:76,animations:'disabled'});shots.push(name)};
      await page.goto(base+'/',{waitUntil:'networkidle'});
      const schema=JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
-     check('8 internal URLs '+width,schema.numberOfItems===8&&schema.itemListElement.every(t=>t.url.startsWith(publicBase+'/t/')));
+     check('CollectionPage JSON-LD with 8 internal URLs '+width,schema['@type']==='CollectionPage'&&schema.author?.url==='https://rahmanef.com'&&schema.mainEntity?.['@type']==='ItemList'&&schema.mainEntity.numberOfItems===8&&schema.mainEntity.itemListElement?.length===8&&schema.mainEntity.itemListElement.every(t=>t.url.startsWith(publicBase+'/t/')));
      await page.locator('#index img').first().evaluate(i=>i.decode());
      check('list fit '+width,await fit());await shot('catalog');
      const masthead=page.locator('.portal-stack');

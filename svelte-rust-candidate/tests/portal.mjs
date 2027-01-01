@@ -8,6 +8,7 @@ import { spawn } from 'node:child_process';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { launch } from './browser.mjs';
 import { TEMPLATES } from '../src/lib/templates.ts';
+import { stagingRobots } from '../scripts/robots-policy.mjs';
 
 const host = '127.0.0.1';
 const directory = resolve(process.env.PORTAL_EVIDENCE || 'test-results/portal');
@@ -143,8 +144,9 @@ try {
     check('404 '+path,miss.status===404);
   }
   const site=await (await fetchLocal('/sitemap.xml')).text();
-  check('Sitemap lists indexable canonical URLs',site.split('<loc>').length===13 && site.includes('<loc>https://free-template.rahmanef.com/</loc>') && site.includes('https://free-template.rahmanef.com/brand-kit') && TEMPLATES.every(t=>site.includes('<loc>https://free-template.rahmanef.com/t/'+t.slug+'</loc>')) && !site.includes('personal-brand-assets') && !site.includes('dashboard'));
-  check('Robots block staging', (await (await fetchLocal('/robots.txt')).text()).includes('Disallow: /'));
+  check('Sitemap lists 12 indexable canonical URLs',site.match(/<loc>/g)?.length===12 && ['/','/brand-kit','/docs/setup','/docs/update'].every(p=>site.includes('<loc>https://free-template.rahmanef.com'+p+'</loc>')) && TEMPLATES.every(t=>site.includes('<loc>https://free-template.rahmanef.com/t/'+t.slug+'</loc>')) && !site.includes('personal-brand-assets') && !site.includes('dashboard') && !site.includes('/api/'));
+  const robotsText=await (await fetchLocal('/robots.txt')).text();
+  check('Robots preserve AI bots and staging stays noindex',robotsText===stagingRobots() && !robotsText.includes('Disallow: /'));
   const og = Buffer.from(await (await fetchLocal('/opengraph-image.png')).arrayBuffer());
   check('Social image 1200 x 630', og.readUInt32BE(16)===1200 && og.readUInt32BE(20)===630);
   const standalone=await fetchLocal('/personal-brand-assets.html');
@@ -189,7 +191,8 @@ try {
   check('Catalog order and count', targets.length===8 && targets.every((p,i)=>p==='/t/'+TEMPLATES[i].slug));
   check('One visible H1 and skip link',await tab.locator('h1').count()===1 && await tab.locator('a[href="#main"]').count()===1);
   check('Canonical URL',(await tab.locator('link[rel=canonical]').getAttribute('href'))==='https://free-template.rahmanef.com/');
-  check('Eight JSON-LD items',JSON.parse(await tab.locator('script[type="application/ld+json"]').textContent()).numberOfItems===8);
+  const homeSchema=JSON.parse(await tab.locator('script[type="application/ld+json"]').textContent());
+  check('CollectionPage JSON-LD with eight items',homeSchema['@type']==='CollectionPage' && homeSchema.author?.url==='https://rahmanef.com' && homeSchema.mainEntity?.['@type']==='ItemList' && homeSchema.mainEntity.numberOfItems===8 && homeSchema.mainEntity.itemListElement?.length===8 && homeSchema.mainEntity.itemListElement.every((item,i)=>item.position===i+1 && item.url===((TEMPLATES[i].demo)||'https://free-template.rahmanef.com/t/'+TEMPLATES[i].slug)));
   check('All thumbnails named',await tab.locator('#index img[alt$="preview"]').count()===8);
   check('Three features on first list row', await links.first().locator('li').count()===3);
   await tab.locator('#index img').first().evaluate(img=>img.decode());
@@ -221,6 +224,7 @@ try {
   await tab.waitForURL(base+'/#index');
   check('Return to index', await links.count()===8);
   await goto('/brand-kit');
+  check('Brand Kit unique title and JSON-LD',await tab.title()==='Brand Kit — Portable brand settings & JSON export' && JSON.parse(await tab.locator('script[type="application/ld+json"]').textContent())['@graph'].length===2);
   await fits('Brand Kit');
   const preview=async()=>JSON.parse(await tab.locator('pre code').first().innerText());
   check('Brand Kit default two fields',Object.keys(await preview()).length===2);
