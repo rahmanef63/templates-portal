@@ -143,12 +143,13 @@ try {
     check('404 '+path,miss.status===404);
   }
   const site=await (await fetchLocal('/sitemap.xml')).text();
-  check('Original five sitemap entries',site.split('<loc>').length===6 && site.includes('https://free-template.rahmanef.com/brand-kit') && !site.includes('dashboard'));
+  check('Sitemap lists indexable canonical URLs',site.split('<loc>').length===13 && site.includes('<loc>https://free-template.rahmanef.com/</loc>') && site.includes('https://free-template.rahmanef.com/brand-kit') && TEMPLATES.every(t=>site.includes('<loc>https://free-template.rahmanef.com/t/'+t.slug+'</loc>')) && !site.includes('personal-brand-assets') && !site.includes('dashboard'));
   check('Robots block staging', (await (await fetchLocal('/robots.txt')).text()).includes('Disallow: /'));
   const og = Buffer.from(await (await fetchLocal('/opengraph-image.png')).arrayBuffer());
   check('Social image 1200 x 630', og.readUInt32BE(16)===1200 && og.readUInt32BE(20)===630);
   const standalone=await fetchLocal('/personal-brand-assets.html');
-  check('Standalone tool byte match',standalone.ok && Buffer.from(await standalone.arrayBuffer()).equals(await readFile('../public/personal-brand-assets.html')));
+  const standaloneBody=Buffer.from(await standalone.arrayBuffer());
+  check('Standalone tool byte match',standalone.ok && standaloneBody.equals(await readFile('../public/personal-brand-assets.html')) && standaloneBody.toString('utf8').includes('<meta name="robots" content="noindex, nofollow">'));
   const admin=await fetchLocal('/dashboard/admin');
   check('Admin disabled by default',admin.ok && (await admin.text()).includes('Admin is offline'));
   browser=await launch();

@@ -58,23 +58,31 @@ try{
  for (const path of ['/','/docs/setup','/docs/update','/brand-kit',...TEMPLATES.map(t=>'/t/'+t.slug)]) {
    const r=await req(path);
    check('public SEO '+path,r.status===200 && r.h.get('x-robots-tag')==='index, follow' &&
-     r.text.includes('content="index,follow"')&&r.text.includes('rel="canonical" href="'+publicBase+path+'"'));
+     r.text.includes('content="index, follow"')&&r.text.includes('rel="canonical" href="'+publicBase+path+'"'));
    check('security '+path,r.h.get('cache-control')==='private, no-store'&&!r.h.has('set-cookie')&&
      r.h.get('x-frame-options')==='DENY'&&r.h.get('x-content-type-options')==='nosniff');
    check('social metadata '+path,r.text.includes('summary_large_image')&&r.text.includes('property="og:type" content="website"'));
    check('no live demo or CMS connection '+path,!/href="https:\/\/[^"]+\.vercel\.app/.test(r.text) && !r.text.includes('synthetic.invalid'));
+   const ld=r.text.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
    if(path==='/')check('seed catalog from Rust',r.text.includes('seed-unconfigured')&&r.text.includes('Every template'));
+   if(path==='/brand-kit')check('Brand Kit JSON-LD',!!ld && ld[1].includes('"BreadcrumbList"') && ld[1].includes('"WebApplication"') && JSON.parse(ld[1])['@graph'].length===2);
+   if(path.startsWith('/docs/'))check('docs JSON-LD '+path,!!ld && JSON.parse(ld[1])['@type']==='BreadcrumbList');
    if(path.startsWith('/t/')){
      const t=TEMPLATES.find(t=>path==='/t/'+t.slug);
      check('verified source and image '+path,r.text.includes('href="'+t.repo+'"')&&r.text.includes('Demo under review')&&
        (await req(t.thumb)).b.equals(await readFile('../public'+t.thumb)));
+     check('detail JSON-LD '+path,!!ld && ld[1].includes('"BreadcrumbList"') && ld[1].includes('"SoftwareApplication"') && JSON.parse(ld[1])['@graph'].length===2);
    }
  }
  check('noncanonical host blocked from indexing',(await req('/','https://preview.invalid')).h.get('x-robots-tag')?.includes('noindex'));
  const robots=await req('/robots.txt');
  check('public robots with private exclusions',robots.text.includes('Allow: /') && robots.text.includes('Disallow: /dashboard/') &&
    robots.text.includes('Disallow: /api/') && robots.text.includes(publicBase+'/sitemap.xml') && !robots.h.get('x-request-id'));
- check('sitemap of original 5 paths',(await req('/sitemap.xml')).text.split('<loc>').length===6);
+ const sitemap=(await req('/sitemap.xml')).text;
+ check('sitemap of indexable canonical paths',sitemap.split('<loc>').length===13 && sitemap.includes('<loc>'+publicBase+'/</loc>') &&
+   sitemap.includes('<loc>'+publicBase+'/brand-kit</loc>') && sitemap.includes('<loc>'+publicBase+'/docs/setup</loc>') &&
+   sitemap.includes('<loc>'+publicBase+'/docs/update</loc>') && TEMPLATES.every(t=>sitemap.includes('<loc>'+publicBase+'/t/'+t.slug+'</loc>')) &&
+   !sitemap.includes('personal-brand-assets'));
  for (const path of ['/t/missing','/no-such-route','/api/backend/health','/dashboard/admin']) {
    const r=await req(path);
    check('non-indexable '+path,r.h.get('x-robots-tag')==='noindex, nofollow');
@@ -83,7 +91,8 @@ try{
    else check('true 404 '+path,r.status===404);
  }
  const tools=await req('/personal-brand-assets.html');
- check('offline image tool',tools.status===200 && tools.h.get('content-security-policy')?.includes("connect-src 'none'"));
+ check('offline image tool',tools.status===200 && tools.h.get('content-security-policy')?.includes("connect-src 'none'") &&
+   tools.h.get('x-robots-tag')==='noindex, nofollow' && tools.text.includes('<meta name="robots" content="noindex, nofollow">'));
  const mobile=await req('/t/agency-studio-os',publicBase,{cookie:'lang=id'});
  check('Indonesian availability label',mobile.text.includes('Demo sedang diverifikasi'));
  check('no backend requests',!egress.length);

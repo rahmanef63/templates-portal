@@ -1,4 +1,32 @@
 <script>
+  import { SITE_URL } from "#lib/site.ts";
+  import { breadcrumbList, jsonLdString, schemaGraph } from "#lib/seo.ts";
+
+  const TITLE = "Brand Kit — Portable brand settings & JSON export";
+  const DESCRIPTION =
+    "Build and download a portable brand-kit.json in your browser: colors, theme preset, logo, favicon, contact details, and social links. Nothing is uploaded.";
+  const schema = jsonLdString(schemaGraph(
+    breadcrumbList([
+      { name: "Home", path: "/" },
+      { name: "Brand Kit", path: "/brand-kit" },
+    ]),
+    {
+      "@type": "WebApplication",
+      name: "Brand Kit",
+      description: DESCRIPTION,
+      url: SITE_URL + "/brand-kit",
+      applicationCategory: "DesignApplication",
+      operatingSystem: "Any",
+      browserRequirements: "Requires JavaScript",
+      isAccessibleForFree: true,
+      featureList: [
+        "Export brand-kit.json",
+        "Maps to siteSettings",
+        "Runs entirely in the browser",
+      ],
+    }
+  ));
+
   let f = $state({
     siteName: "",
     ownerName: "",
@@ -88,6 +116,13 @@
     URL.revokeObjectURL(url);
   }
 </script>
+<svelte:head>
+  <title>{TITLE}</title>
+  <meta name="description" content={DESCRIPTION} />
+  <meta property="og:title" content={TITLE} />
+  <meta property="og:description" content={DESCRIPTION} />
+  {@html '<script type="application/ld+json">' + schema + '<\/script>'}
+</svelte:head>
 
 <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
   <!-- Header -->
