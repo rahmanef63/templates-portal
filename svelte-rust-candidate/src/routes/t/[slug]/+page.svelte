@@ -4,18 +4,38 @@ import ArrowUpRight from 'phosphor-svelte/lib/ArrowUpRight';
 import GithubLogo from 'phosphor-svelte/lib/GithubLogo';
 import Check from 'phosphor-svelte/lib/Check';
  import { getDict } from '#lib/dictionaries.ts';
+ import { breadcrumbList, jsonLdString, schemaGraph } from '#lib/seo.ts';
  import type { PageProps } from './$types';
  let {data}:PageProps=$props();
  let t=$derived(data.selected);
  let lang=$derived(data.lang);
  let slug=$derived(t.slug);
  let d=$derived(getDict(lang).detail);
+ let schema=$derived(jsonLdString(schemaGraph(
+  breadcrumbList([
+   { name: 'Home', path: '/' },
+   { name: t.title, path: '/t/' + t.slug }
+  ]),
+  {
+   '@type': 'SoftwareApplication',
+   name: t.title,
+   description: t.blurb,
+   url: data.canonical + '/t/' + t.slug,
+   image: data.canonical + t.thumb,
+   applicationCategory: t.vertical,
+   operatingSystem: 'Any',
+   featureList: t.features,
+   isAccessibleForFree: true,
+   ...(t.repo ? { sameAs: [t.repo] } : {})
+  }
+ )));
 </script>
 <svelte:head>
  <title>{t.title} — {data.settings.siteName}</title>
  <meta name="description" content={t.blurb}/>
  <meta property="og:title" content={t.title}/>
  <meta property="og:description" content={t.blurb}/>
+ {@html '<script type="application/ld+json">'+schema+'<\/script>'}
 </svelte:head>
 <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
       <a

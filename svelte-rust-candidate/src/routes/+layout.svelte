@@ -34,11 +34,11 @@ import Moon from 'phosphor-svelte/lib/Moon';
  }
 </script>
 <svelte:head>
- {#if !page.url.pathname.startsWith('/docs/')&&!page.url.pathname.startsWith('/t/')}
+ {#if page.url.pathname !== '/brand-kit' && !page.url.pathname.startsWith('/docs/') && !page.url.pathname.startsWith('/t/') && page.url.pathname !== '/dashboard/admin'}
   <title>{s.siteName}</title>
   <meta name="description" content={s.siteDesc}/>
  {/if}
- <meta name="robots" content={data.indexable && page.status === 200 ? 'index,follow' : 'noindex,nofollow'} />
+ <meta name="robots" content={data.indexable && page.status === 200 ? 'index, follow' : 'noindex, nofollow'} />
  <meta property="og:type" content="website"/>
  <meta name="author" content={s.makerName}/>
  <meta name="twitter:card" content="summary_large_image"/>

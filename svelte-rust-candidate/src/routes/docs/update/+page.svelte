@@ -1,6 +1,21 @@
+<script lang="ts">
+  import { breadcrumbList, jsonLdString } from '#lib/seo.ts';
+  const TITLE = 'Update guide — Free Templates';
+  const DESCRIPTION = 'Move your template to a new version without losing data. The backend redeploy preserves every table; the frontend updates in place via an upstream git remote.';
+  const schema = jsonLdString({
+    '@context': 'https://schema.org',
+    ...breadcrumbList([
+      { name: 'Home', path: '/' },
+      { name: 'Update guide', path: '/docs/update' }
+    ])
+  });
+</script>
 <svelte:head>
-  <title>Update guide — Free Templates</title>
-  <meta name="description" content="Move your template to a new version without losing data. The backend redeploy preserves every table; the frontend updates in place via an upstream git remote." />
+  <title>{TITLE}</title>
+  <meta name="description" content={DESCRIPTION} />
+  <meta property="og:title" content={TITLE} />
+  <meta property="og:description" content={DESCRIPTION} />
+  {@html '<script type="application/ld+json">' + schema + '<\/script>'}
 </svelte:head>
 
 <div class="mx-auto max-w-3xl px-4 py-16 [overflow-wrap:anywhere] sm:px-6 sm:py-20">

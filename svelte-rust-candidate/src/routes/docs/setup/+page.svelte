@@ -1,6 +1,21 @@
+<script lang="ts">
+  import { breadcrumbList, jsonLdString } from '#lib/seo.ts';
+  const TITLE = 'Setup guide — Free Templates';
+  const DESCRIPTION = 'Idempotent, no-nuke setup for your template — provision Convex, deploy, and claim admin. Misconfig? Re-run the steps; you never delete the Convex project.';
+  const schema = jsonLdString({
+    '@context': 'https://schema.org',
+    ...breadcrumbList([
+      { name: 'Home', path: '/' },
+      { name: 'Setup guide', path: '/docs/setup' }
+    ])
+  });
+</script>
 <svelte:head>
-  <title>Setup guide — Free Templates</title>
-  <meta name="description" content="Idempotent, no-nuke setup for your template — provision Convex, deploy, and claim admin. Misconfig? Re-run the steps; you never delete the Convex project." />
+  <title>{TITLE}</title>
+  <meta name="description" content={DESCRIPTION} />
+  <meta property="og:title" content={TITLE} />
+  <meta property="og:description" content={DESCRIPTION} />
+  {@html '<script type="application/ld+json">' + schema + '<\/script>'}
 </svelte:head>
 
 <div class="mx-auto max-w-3xl px-4 py-16 [overflow-wrap:anywhere] sm:px-6 sm:py-20">
